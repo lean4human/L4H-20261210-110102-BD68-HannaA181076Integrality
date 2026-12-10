@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110102-BD68-HannaA181076Integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In $\\mathbb Q[[x]]$, define the formal power series\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna conjectured that every ordinary coefficient of $A(x)$ is an integer, including the coefficient of degree zero. Prove that\n\n$$\n\\forall m\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad [x^m]A(x)=\\iota(z),\n$$\n\nwhere $\\iota\\colon\\mathbb Z\\hookrightarrow\\mathbb Q$ is the natural inclusion.",
+          "title": "Hanna’s OEIS A181076 integrality conjecture",
+          "value": "The conjecture asks whether the binomial powers force cancellation of the rational denominators from the logarithm and the formal exponential in every ordinary degree."
+        },
+        "zh": {
+          "statement": "在有理数域上的形式幂级数环 $\\mathbb Q[[x]]$ 中，定义\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna 猜想 $A(x)$ 的每个普通幂级数系数都是整数，包括零次项。证明\n\n$$\n\\forall m\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad [x^m]A(x)=\\iota(z),\n$$\n\n其中 $\\iota\\colon\\mathbb Z\\hookrightarrow\\mathbb Q$ 是自然嵌入。",
+          "title": "Hanna 的 OEIS A181076 整系数猜想",
+          "value": "该猜想考察这种二项式系数幂在取形式指数后，能否使每一阶普通幂级数系数中的有理数分母全部消去。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A181076, NAME (%N), first COMMENTS line (%C), OFFSET (%O), and AUTHOR (%A), dated October 2, 2010.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the integrality conjecture in OEIS A181076. The TrureTuring project supplies a complete Lean proof in D5.S1.Recurrence.Algebraic.HannaA181076Integrality.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "6df397ea1b00f95af73dc2fb30aed92b1805481f",
+        "sha256": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4"
+      },
+      "state": "preparing",
+      "target_digest": "9d2d33b1ebf56c795d5f53f960572aca6895f951ec038d95c19786aae706fce5"
+    }
+  }
 }
