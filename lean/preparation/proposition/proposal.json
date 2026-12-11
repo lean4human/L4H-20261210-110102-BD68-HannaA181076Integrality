@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).\n$$",
+      "id": "logarithm",
+      "lean_fragment": "noncomputable def hannaA181076Logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1), ∑ k ∈ Finset.range (m + 1),\n      if 0 < n ∧ n + k = m then\n        (((n + k - 1).choose k : ℕ) : ℚ) ^ n / (n : ℚ)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $n,k$ are natural numbers with $n\\ge1$ and $k\\ge0$. In each degree $m$, only pairs with $n+k=m$ contribute to $L(x)$. Thus $L(0)=0$ and the formal exponential is defined degree by degree in $\\mathbb Q[[x]]$. Here $\\mathbb N=\\{0,1,2,\\ldots\\}$ and $[x^m]$ extracts an ordinary coefficient.",
+      "id": "indices-and-local-finiteness",
+      "lean_fragment": "noncomputable def hannaA181076Logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1), ∑ k ∈ Finset.range (m + 1),\n      if 0 < n ∧ n + k = m then\n        (((n + k - 1).choose k : ℕ) : ℚ) ^ n / (n : ℚ)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).\n$$",
+      "id": "formal-exponential",
+      "lean_fragment": "noncomputable def hannaA181076A : PowerSeries ℚ :=\n  PowerSeries.subst hannaA181076Logarithm (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that every ordinary coefficient of $A(x)$ is an integer, including the coefficient of degree zero. Prove that\n\n$$\n\\forall m\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad [x^m]A(x)=\\iota(z),\n$$\n\nwhere $\\iota\\colon\\mathbb Z\\hookrightarrow\\mathbb Q$ is the natural inclusion.",
+      "id": "all-degree-integrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181076A = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6df397ea1b00f95af73dc2fb30aed92b1805481f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition defines the rational logarithm by locally finite coefficient sums, takes its formal exponential, and states integrality for every coefficient including the constant coefficient. The registered Trureturing theorem proves the full proposition.",
+      "credit": "Paul D. Hanna is credited for the original conjecture in the OEIS entry A181076, whose author date is October 2, 2010. The later full formal proof is credited to Trureturing, as recorded in the cited fixed theorem.",
+      "motivation": "Hanna asks whether the rational denominators arising from binomial powers and formal exponentiation cancel in every ordinary coefficient of the resulting generating function.",
+      "statement": "In $\\mathbb Q[[x]]$, define the formal power series\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna conjectured that every ordinary coefficient of $A(x)$ is an integer, including the coefficient of degree zero. Prove that\n\n$$\n\\forall m\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad [x^m]A(x)=\\iota(z),\n$$\n\nwhere $\\iota\\colon\\mathbb Z\\hookrightarrow\\mathbb Q$ is the natural inclusion.",
+      "title": "Hanna’s OEIS A181076 integrality conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题用逐次有限求和定义有理形式对数级数，再取形式指数，断言包括常数项在内的所有普通系数均为整数。Trureturing 已登记定理证明了这一完整命题。",
+      "credit": "原猜想归功于整数数列在线百科全书 A181076 条目的作者 Paul D. Hanna，署名日期为 2010 年 10 月 2 日。后续完整形式化证明归功于引文中固定声明所属的 Trureturing 项目。",
+      "motivation": "Hanna 的猜想考察二项式系数幂与形式指数运算产生的有理数分母能否在生成函数的每个普通幂级数系数中完全消去。",
+      "statement": "在有理数域上的形式幂级数环 $\\mathbb Q[[x]]$ 中，定义\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna 猜想 $A(x)$ 的每个普通幂级数系数都是整数，包括零次项。证明\n\n$$\n\\forall m\\in\\mathbb N,\\quad \\exists z\\in\\mathbb Z,\\quad [x^m]A(x)=\\iota(z),\n$$\n\n其中 $\\iota\\colon\\mathbb Z\\hookrightarrow\\mathbb Q$ 是自然嵌入。",
+      "title": "Hanna 的 OEIS A181076 整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110102-BD68-HannaA181076Integrality",
+  "review_scope": {
+    "boundary_cases": "Degree zero has a zero logarithm coefficient and exponential coefficient one. The inner summation includes zero, the outer summation starts at one, and there is no maximum coefficient degree.",
+    "correspondence": {
+      "conclusion": "Every natural degree has an integer whose rational image equals the ordinary coefficient of the formal exponential, including the constant coefficient.",
+      "correspondence": "The two Lean definitions give the exact coefficientwise generating function and exponential composition. The target has the same universal degree and existential integer witness as the frozen manuscript and the source conjecture.",
+      "definitions": "The logarithm collects the finite diagonal of the double sum of binomial coefficients raised to the positive outer index and divided by that index. The formal exponential composes the rational exponential with this logarithm.",
+      "hypotheses": "The outer index is a positive natural number, the inner index a nonnegative natural number. The coefficientwise definition ensures the logarithm has zero constant coefficient.",
+      "reviewer": "site-review-Xja-lSIw5-qjJjgah8q21ig7kAYbB7zIwgxVy9PDWKg",
+      "scope": "The source entry contains one independent integrality conjecture for A181076. Its named neighboring variants have different generating functions. The saved prior-solution citation concerns the full A181076 proposition.",
+      "source_statement": "The A181076 NAME gives the ordinary generating function, the first COMMENTS line conjectures that the entire sequence is integral, and OFFSET starts the degrees at zero."
+    },
+    "dependencies": "The target uses Mathlib finite sums, natural binomial coefficients, rational field operations, and formal power series construction, substitution, exponential and coefficient extraction. The later citation supplies a proof of the identical proposition.",
+    "domains": "Natural numbers index the sums and coefficients, rationals are the coefficient field, and integers are the required witnesses, with the canonical embedding into the rationals.",
+    "nonvacuity": "The proposition quantifies over the inhabited natural numbers and the specified power series. The source example starts with constant coefficient one and the definition determines every succeeding coefficient.",
+    "preparer": "site-publication-6df397ea1b00f95af73dc2fb30aed92b1805481f",
+    "reviewer": "site-review-Xja-lSIw5-qjJjgah8q21ig7kAYbB7zIwgxVy9PDWKg",
+    "source_sha256": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4",
+    "target_digest": "9d2d33b1ebf56c795d5f53f960572aca6895f951ec038d95c19786aae706fce5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A181076, NAME (%N), first COMMENTS line (%C), OFFSET (%O), and AUTHOR (%A), dated October 2, 2010.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the integrality conjecture in OEIS A181076. The TrureTuring project supplies a complete Lean proof in D5.S1.Recurrence.Algebraic.HannaA181076Integrality.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "6df397ea1b00f95af73dc2fb30aed92b1805481f",
+    "sha256": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4"
+  },
+  "source_digest": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4",
+  "sources": {
+    "README.md": {
+      "sha256": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset PowerSeries\n\nnoncomputable def hannaA181076Logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1), ∑ k ∈ Finset.range (m + 1),\n      if 0 < n ∧ n + k = m then\n        (((n + k - 1).choose k : ℕ) : ℚ) ^ n / (n : ℚ)\n      else 0\n\nnoncomputable def hannaA181076A : PowerSeries ℚ :=\n  PowerSeries.subst hannaA181076Logarithm (PowerSeries.exp ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181076A = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "9d2d33b1ebf56c795d5f53f960572aca6895f951ec038d95c19786aae706fce5"
+  },
+  "target_id": "proposition"
+}
