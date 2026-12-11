@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the filter admits no pair. At positive degree the inner index can be zero, giving the source binomial coefficient one.",
+      "clause": "logarithm",
+      "conclusion": "Collecting the ordinary monomials of degree n plus k gives exactly the rational coefficient used to construct the logarithm in Lean.",
+      "definitions": "The natural binomial coefficient chooses k from n plus k minus one, is cast to the rationals, raised to n, and divided by the rational image of n.",
+      "dependencies": "This definition uses Mathlib natural binomial coefficients, finite sums, rational casts and powers, and the constructor of formal power series.",
+      "hypotheses": "The positive outer index ensures that division is by a nonzero rational and the natural subtraction in the binomial argument has its ordinary meaning.",
+      "nonvacuity": "For every positive degree the pair with n equal to that degree and k equal to zero is included and contributes its rational reciprocal.",
+      "quantifiers": "OEIS NAME sums over every positive outer index n and every nonnegative inner index k. Lean retains all such pairs at each natural degree m.",
+      "scope_and_credit": "The quoted generating function is the NAME field of Paul D. Hanna’s A181076. Its exponent is the outer index n, as in the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range at degree zero contains zero alone for each variable, and the positivity filter forces the only candidate contribution to be zero.",
+      "clause": "indices-and-local-finiteness",
+      "conclusion": "The finite diagonal representation sums all terms of each degree and reconstructs the entire source logarithm coefficient by coefficient.",
+      "definitions": "The coefficient constructor selects degree m and the conjunction in the conditional selects positive n with n plus k equal to m.",
+      "dependencies": "Finset range of m plus one includes every natural index at most m. The conditional excludes all indices outside the source diagonal.",
+      "hypotheses": "The index restrictions come from the source sums. They imply locally finite coefficients and a zero constant coefficient directly.",
+      "nonvacuity": "Each positive degree has contributing pairs, including the pair consisting of one and m minus one, demonstrating that the diagonal is meaningful.",
+      "quantifiers": "For a fixed natural degree m, every pair of source indices that contributes has both indices at most m, so both finite ranges are exhaustive.",
+      "scope_and_credit": "The bounds on these ranges depend on the selected coefficient. The original A181076 inner sum extends over every nonnegative k across degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponential term of order zero is one and the higher powers of the logarithm have zero constant term, giving constant coefficient one.",
+      "clause": "formal-exponential",
+      "conclusion": "The resulting rational power series is precisely the generating function in the head of A181076 and the displayed definition of A.",
+      "definitions": "PowerSeries subst takes the logarithm as its inner series and the rational formal exponential as its outer series, implementing exponential composition.",
+      "dependencies": "Mathlib provides the ordinary rational formal exponential and substitution of power series. Degreewise finiteness follows from the zero constant coefficient.",
+      "hypotheses": "The coefficient at degree zero of the inner logarithm is zero by the previous clause, which makes formal substitution locally finite.",
+      "nonvacuity": "The inner logarithm has first coefficient one, and the composition contains the constant term and positive degree terms; the series is well defined.",
+      "quantifiers": "The same fixed logarithm determines the whole formal exponential, whose coefficients are defined for all natural degrees.",
+      "scope_and_credit": "The formal exponential is part of Hanna’s original generating function. Trureturing uses the same composition in its registered complete answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural degree includes zero, in agreement with OEIS OFFSET zero and the displayed example beginning with one. Every positive degree is also covered.",
+      "clause": "all-degree-integrality",
+      "conclusion": "Equality of the ordinary coefficient with the rational image of an integer expresses exactly Hanna’s conjecture that the sequence consists entirely of integers.",
+      "definitions": "PowerSeries coeff extracts the ordinary rational coefficient of A at m. The cast of an integer into the rationals is the natural inclusion in the manuscript.",
+      "dependencies": "The proposition relies on the two preceding definitions and the canonical integer-to-rational cast. The fixed upstream theorem proves the identical claim.",
+      "hypotheses": "The proposition depends only on the fixed rational power series defined above and places no additional hypothesis on the natural degree.",
+      "nonvacuity": "The domain contains zero and all positive natural numbers. At degree zero the integer witness is one, so the quantified property includes an actual base coefficient.",
+      "quantifiers": "The universal quantifier binds every natural degree m and the existential quantifier provides a potentially different integer z for that degree.",
+      "scope_and_credit": "Hanna’s original COMMENTS line asks for all terms to be integers. The later Trureturing theorem proves this full positive-direction conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0598cd2ca83edb8b5f5ce34b9e7ad353321765b4fe2bd1871bcd9fdce89be68d",
+  "repository": "lean4human/L4H-20261210-110102-BD68-HannaA181076Integrality",
+  "reviewer_operation": "site-review-Xja-lSIw5-qjJjgah8q21ig7kAYbB7zIwgxVy9PDWKg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete frozen original statement and definitions against the A181076 NAME, first and only conjecture in COMMENTS, OFFSET, EXAMPLE and AUTHOR fields. Every positive outer index, nonnegative inner index, binomial argument, exponent, rational weight, ordinary degree, formal exponential and all-degree integrality conclusion is represented by the frozen Lean definitions and the quantified target. The zero degree is explicitly included. The source cross-references identify a companion logarithm and two distinct variant generating functions. The current entry contains one integrality conjecture for the stated series. Paul D. Hanna is the credited original author and the separately cited Trureturing declaration proves the complete same proposition.",
+  "source_digest": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4",
+  "target_id": "proposition"
+}

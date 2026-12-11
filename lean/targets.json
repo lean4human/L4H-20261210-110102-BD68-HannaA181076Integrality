@@ -24,6 +24,30 @@
           "value": "该猜想考察这种二项式系数幂在取形式指数后，能否使每一阶普通幂级数系数中的有理数分母全部消去。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero has a zero logarithm coefficient and exponential coefficient one. The inner summation includes zero, the outer summation starts at one, and there is no maximum coefficient degree.",
+        "correspondence": {
+          "conclusion": "Every natural degree has an integer whose rational image equals the ordinary coefficient of the formal exponential, including the constant coefficient.",
+          "correspondence": "The two Lean definitions give the exact coefficientwise generating function and exponential composition. The target has the same universal degree and existential integer witness as the frozen manuscript and the source conjecture.",
+          "definitions": "The logarithm collects the finite diagonal of the double sum of binomial coefficients raised to the positive outer index and divided by that index. The formal exponential composes the rational exponential with this logarithm.",
+          "hypotheses": "The outer index is a positive natural number, the inner index a nonnegative natural number. The coefficientwise definition ensures the logarithm has zero constant coefficient.",
+          "reviewer": "site-review-Xja-lSIw5-qjJjgah8q21ig7kAYbB7zIwgxVy9PDWKg",
+          "scope": "The source entry contains one independent integrality conjecture for A181076. Its named neighboring variants have different generating functions. The saved prior-solution citation concerns the full A181076 proposition.",
+          "source_statement": "The A181076 NAME gives the ordinary generating function, the first COMMENTS line conjectures that the entire sequence is integral, and OFFSET starts the degrees at zero."
+        },
+        "dependencies": "The target uses Mathlib finite sums, natural binomial coefficients, rational field operations, and formal power series construction, substitution, exponential and coefficient extraction. The later citation supplies a proof of the identical proposition.",
+        "domains": "Natural numbers index the sums and coefficients, rationals are the coefficient field, and integers are the required witnesses, with the canonical embedding into the rationals.",
+        "evidence": {
+          "audit_sha256": "14cdc7df44a992c4afa0076ed20c0a21710822fdd120d31084f8b5927ecd2f6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0598cd2ca83edb8b5f5ce34b9e7ad353321765b4fe2bd1871bcd9fdce89be68d"
+        },
+        "nonvacuity": "The proposition quantifies over the inhabited natural numbers and the specified power series. The source example starts with constant coefficient one and the definition determines every succeeding coefficient.",
+        "preparer": "site-publication-6df397ea1b00f95af73dc2fb30aed92b1805481f",
+        "reviewer": "site-review-Xja-lSIw5-qjJjgah8q21ig7kAYbB7zIwgxVy9PDWKg",
+        "source_sha256": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4",
+        "target_digest": "9d2d33b1ebf56c795d5f53f960572aca6895f951ec038d95c19786aae706fce5"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6df397ea1b00f95af73dc2fb30aed92b1805481f",
         "sha256": "4ef434daeea873d56b69bcbdc96a6398a6891b0768f0744aebd52097fb180bd4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d2d33b1ebf56c795d5f53f960572aca6895f951ec038d95c19786aae706fce5"
     }
   }
